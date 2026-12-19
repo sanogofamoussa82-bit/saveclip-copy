@@ -30,3 +30,7 @@ Aucun bouton son d'interface sur le site (ni original ni copie) : le son = extra
 
 ## Prêt pour la suite
 Renommage du site partout + emplacements pubs : à faire sur demande, rien changé pour l'instant.
+
+## Complément audit API (même jour)
+Corrigés aussi : qualités standard 1080/720/480/360/240, H.264 forcé et qualité respectée sur le petit côté, MP3 192 kbps forcé, preview/media stricts (404 hors galerie), HEAD, 405 JSON, Range/ETag/cache sur statiques, en-têtes nosniff/referrer, validations livres (page invalide 422, genre/sélection/langue inconnus = vide rapide, infos id inconnu 404), route /livres/<id>/texte, genres des livres depuis les sujets Gutenberg.
+Non copié volontairement : /admin de l'original (page d'administration, pas une fonction publique).

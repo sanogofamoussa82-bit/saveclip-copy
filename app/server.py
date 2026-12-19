@@ -31,9 +31,10 @@ def ydl(opts=None):
 def extract(url):
     with ydl() as y: return y.extract_info(url, download=False)
 def qualities(info):
-    hs = sorted({f.get("height") for f in info.get("formats", []) if f.get("height") and f.get("vcodec") not in (None, "none")}, reverse=True)
-    qs = [h for h in hs if h <= 1080][:5] or [720]
-    return qs + ["mp3"]
+    dims = [max(f.get("height") or 0, f.get("width") or 0) for f in info.get("formats", []) if f.get("vcodec") not in (None, "none")]
+    top = max(dims) if dims else (info.get("height") or 720)
+    tiers = [t for t in (1080, 720, 480, 360, 240) if t <= max(top, 240)]
+    return (tiers or [360]) + ["mp3"]
 def slugify(t):
     t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:70] or "livre"
@@ -88,13 +89,45 @@ class H(BaseHTTPRequestHandler):
         if self.command != "HEAD": self.wfile.write(b)
     def send_bytes(self, data, ctype, name=None, code=200):
         self.send_response(code); self.send_header("Content-Type", ctype)
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Content-Length", str(len(data)))
         if name: self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{urllib.parse.quote(name)}")
         self.end_headers()
         if self.command != "HEAD": self.wfile.write(data)
     def send_file(self, path, ctype=None, name=None):
-        self.send_bytes(open(path, "rb").read(), ctype or mimetypes.guess_type(path)[0] or "application/octet-stream", name)
+        data = open(path, "rb").read()
+        ctype = ctype or mimetypes.guess_type(path)[0] or "application/octet-stream"
+        if name:
+            return self.send_bytes(data, ctype, name)
+        import hashlib
+        etag = '"' + hashlib.md5(data).hexdigest() + '"'
+        rng = self.headers.get("Range", "")
+        m = re.match(r"bytes=(\d+)-(\d*)$", rng or "")
+        if self.headers.get("If-None-Match") == etag:
+            self.send_response(304); self.send_header("ETag", etag); self.end_headers(); return
+        if m:
+            a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else len(data) - 1
+            b = min(b, len(data) - 1)
+            if a > b:
+                self.send_response(416); self.send_header("Content-Range", f"bytes */{len(data)}"); self.end_headers(); return
+            chunk = data[a:b + 1]
+            self.send_response(206); self.send_header("Content-Type", ctype)
+            self.send_header("Content-Range", f"bytes {a}-{b}/{len(data)}")
+            self.send_header("Accept-Ranges", "bytes"); self.send_header("ETag", etag)
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.send_header("Content-Length", str(len(chunk))); self.end_headers()
+            if self.command != "HEAD": self.wfile.write(chunk)
+            return
+        self.send_response(200); self.send_header("Content-Type", ctype)
+        self.send_header("Accept-Ranges", "bytes"); self.send_header("ETag", etag)
+        self.send_header("Cache-Control", "public, max-age=3600")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Length", str(len(data))); self.end_headers()
+        if self.command != "HEAD": self.wfile.write(data)
     def do_HEAD(self): self.do_GET()
+    def _405(self): self.send_json({"error": "Méthode non autorisée"}, 405)
+    do_PUT = _405; do_DELETE = _405; do_OPTIONS = _405; do_PATCH = _405
     def do_GET(self):
         u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query); p = urllib.parse.unquote(u.path)
         try:
@@ -118,7 +151,7 @@ class H(BaseHTTPRequestHandler):
             if m: return self.livres_infos(m.group(1))
             m = re.match(r"^/api/lecture/(\d+)$", p)
             if m: return self.lecture_api(m.group(1), q)
-            m = re.match(r"^/livres/(\d+)/(lecture|epub|kindle)$", p)
+            m = re.match(r"^/livres/(\d+)/(lecture|epub|kindle|texte)$", p)
             if m: return self.book_action(m.group(1), m.group(2))
             m = re.match(r"^/livres/(\d+)(?:-.*)?$", p)
             if m: return self.book_page(m.group(1))
@@ -185,7 +218,7 @@ class H(BaseHTTPRequestHandler):
                 if qual == "mp3":
                     ext = "mp3"
                     opts = {"format": "bestaudio/best", "outtmpl": os.path.join(td, "out.%(ext)s"),
-                            "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "192"}]}
+                            "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "192"}], "postprocessor_args": {"extractaudio": ["-b:a", "192k"]}}
                 else:
                     ext = "mp4"
                     opts = {"format": f"bestvideo[height<={qual}][ext=mp4]+bestaudio[ext=m4a]/best[height<={qual}][ext=mp4]/best[height<={qual}]/best",
@@ -197,7 +230,16 @@ class H(BaseHTTPRequestHandler):
                 files = [os.path.join(td, f) for f in os.listdir(td) if not f.endswith(".part")]
                 if not files: raise Exception("Téléchargement impossible")
                 src = max([f for f in files if f.endswith("." + ext)] or files, key=os.path.getsize)
-                if start is not None:
+                if ext == "mp4":
+                    # H.264 lisible partout + qualité respectée sur le petit côté (vidéos verticales)
+                    conv = os.path.join(td, "conv.mp4")
+                    vf = f"scale='if(gt(iw,ih),-2,min({qual},iw))':'if(gt(iw,ih),min({qual},ih),-2)'"
+                    cmd = [FFMPEG, "-y", "-v", "error"]
+                    if start is not None: cmd += ["-ss", str(start), "-to", str(end)]
+                    cmd += ["-i", src, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-movflags", "+faststart", conv]
+                    subprocess.run(cmd, check=True, timeout=900)
+                    src = conv
+                elif start is not None:
                     cut = os.path.join(td, "cut." + ext)
                     cmd = [FFMPEG, "-y", "-v", "error", "-ss", str(start), "-to", str(end), "-i", src]
                     cmd += ["-c:a", "libmp3lame", "-b:a", "192k"] if ext == "mp3" else ["-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-movflags", "+faststart"]
@@ -223,8 +265,14 @@ class H(BaseHTTPRequestHandler):
         url = q.get("url", [""])[0]
         if not platform(url): return self.send_json({"error": "Lien invalide."}, 400)
         try:
-            info = extract(url); entries = [e for e in (info.get("entries") or [info]) if e]
+            info = extract(url); entries = [e for e in (info.get("entries") or []) if e]
             raw_i = q.get("i", ["0"])[0]
+            if len(entries) <= 1:
+                if p == "/api/preview":
+                    return self.send_json({"error": "Pas d'aperçu."}, 404)
+                return self.send_json({"error": "Cette publication ne contient pas plusieurs éléments."}, 404)
+            if raw_i != "all" and (not raw_i.isdigit() or int(raw_i) >= len(entries)):
+                return self.send_json({"error": "Élément introuvable."}, 404)
             if p == "/api/media" and raw_i == "all":
                 buf = io.BytesIO()
                 with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -389,12 +437,28 @@ class H(BaseHTTPRequestHandler):
     def book_item(self, b):
         a = b["authors"][0] if b.get("authors") else {}
         years = f"{a['birth_year']}-{a.get('death_year') or ''}" if a.get("birth_year") else ""
-        return {"id": b["id"], "t": b["title"], "a": author_name(a), "y": years, "g": [],
+        subs = " ".join(b.get("subjects", [])).lower()
+        gmap = [("romans","fiction"),("aventure","adventure"),("policier","detective"),("sf","science fiction"),
+                ("historique","historical"),("amour","love"),("poesie","poetry"),("theatre","drama"),
+                ("jeunesse","children"),("contes","fairy"),("histoire","history"),("philosophie","philosophy")]
+        return {"id": b["id"], "t": b["title"], "a": author_name(a), "y": years,
+                "g": [gid for gid, kw in gmap if kw in subs][:3],
                 "l": (b.get("languages") or ["fr"])[0],
                 "c": b.get("formats", {}).get("image/jpeg", ""), "u": f"/livres/{b['id']}-{slugify(b['title'])}"}
     def livres(self, q):
-        par = min(48, max(1, int(q.get("par", ["24"])[0] or 24)))
-        page = max(1, int(q.get("page", ["1"])[0] or 1))
+        try:
+            par = min(60, max(6, int(q.get("par", ["24"])[0] or 24)))
+            page = int(q.get("page", ["1"])[0] or 1)
+        except ValueError:
+            return self.send_json({"error": "Paramètres invalides."}, 422)
+        if page < 1:
+            return self.send_json({"total": 0, "page": page, "pages": 1, "items": []})
+        if q.get("genre", [""])[0] and q["genre"][0] not in GENRE_TOPIC:
+            return self.send_json({"total": 0, "page": 1, "pages": 1, "items": []})
+        if q.get("selection", [""])[0] and q["selection"][0] not in SEL_QUERY:
+            return self.send_json({"total": 0, "page": 1, "pages": 1, "items": []})
+        if q.get("langue", [""])[0] and q["langue"][0] not in [l[0] for l in LANGS]:
+            return self.send_json({"total": 0, "page": 1, "pages": 1, "items": []})
         params = {}
         if q.get("q", [""])[0]: params["search"] = q["q"][0]
         if q.get("auteur", [""])[0]: params["search"] = q["auteur"][0]
@@ -425,6 +489,7 @@ class H(BaseHTTPRequestHandler):
             self.send_json({"total": len(items), "page": 1, "pages": 1, "items": items[:par]})
     def livres_accueil(self, q):
         lang = q.get("lang", ["fr"])[0] or "fr"
+        if lang not in [l[0] for l in LANGS]: lang = "fr"
         try:
             d = self.gut({"languages": lang, "sort": "popular"})
             featured = [self.book_item(b) for b in d.get("results", [])[:24]]
@@ -446,10 +511,11 @@ class H(BaseHTTPRequestHandler):
         resume, audio = "", None
         try:
             b = self.gut_book(bid)
-            if b:
-                sums = b.get("summaries") or []
-                resume = sums[0] if sums else ""
-                audio = self.librivox(b["title"], author_name(b["authors"][0]) if b.get("authors") else "")
+            if not b:
+                return self.send_json({"error": "Livre introuvable."}, 404)
+            sums = b.get("summaries") or []
+            resume = sums[0] if sums else ""
+            audio = self.librivox(b["title"], author_name(b["authors"][0]) if b.get("authors") else "")
         except Exception:
             pass
         self.send_json({"resume": resume, "audio": audio})
@@ -543,9 +609,12 @@ class H(BaseHTTPRequestHandler):
             b = self.gut_book(bid)
         except Exception:
             b = None
-        if action in ("epub", "kindle"):
+        if action in ("epub", "kindle", "texte"):
             fm = (b or {}).get("formats", {})
-            url = fm.get("application/epub+zip") or f"https://www.gutenberg.org/ebooks/{bid}.epub3.images"
+            if action == "texte":
+                url = fm.get("text/plain; charset=utf-8") or fm.get("text/plain") or f"https://www.gutenberg.org/files/{bid}/{bid}-0.txt"
+            else:
+                url = fm.get("application/epub+zip") or f"https://www.gutenberg.org/ebooks/{bid}.epub3.images"
             self.send_response(302); self.send_header("Location", url); self.send_header("Content-Length", "0"); self.end_headers(); return
         it = self.book_item(b) if b else next((x for x in fallback_items() if str(x["id"]) == bid), None)
         if not it: return self.send_json({"error": "Livre introuvable"}, 404)
