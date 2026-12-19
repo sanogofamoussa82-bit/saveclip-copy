@@ -162,8 +162,12 @@ class H(BaseHTTPRequestHandler):
                 "duration": dur, "thumbnail": info.get("thumbnail"), "has_thumbnail": bool(info.get("thumbnail")),
                 "platform": plat, "qualities": qualities(info) if not gallery else [],
                 "too_long": bool(dur and dur > 1800), "gallery": gallery, "image_only": image_only})
-        except Exception:
-            self.send_json({"error": "Lecture impossible : vidéo privée, supprimée ou plateforme qui limite. Réessaie plus tard."}, 400)
+        except Exception as e:
+            msg = str(e).lower()
+            if "sign in" in msg or "bot" in msg or "403" in msg:
+                self.send_json({"error": "YouTube bloque ce serveur pour le moment. Réessaie plus tard, ou utilise TikTok/X."}, 400)
+            else:
+                self.send_json({"error": "Lecture impossible : vidéo privée, supprimée ou plateforme qui limite. Réessaie plus tard."}, 400)
     def download(self, q, url=None, qual=None):
         url = url or q.get("url", [""])[0]; qual = qual or q.get("q", ["720"])[0]
         if not url or not platform(url): return self.send_json({"error": "Lien invalide."}, 400)
