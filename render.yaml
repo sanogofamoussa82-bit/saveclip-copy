@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: saveclip-copie
+    runtime: python
+    plan: free
+    buildCommand: pip install -r app/requirements.txt
+    startCommand: python3 app/server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
