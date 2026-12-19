@@ -196,6 +196,8 @@
     $("trim").hidden = !d.duration || !!d.image_only; checkTrim();
     const th = $("r-thumb"); th.parentElement.hidden = !d.has_thumbnail;
     th.href = `/api/thumbnail?url=${encodeURIComponent(current)}`;
+    $("r-gif").href = `/gif?url=${encodeURIComponent(current)}`;
+    $("r-gif").parentElement.hidden = $("r-gif-l").hidden = imgOnly || !!d.too_long || !d.duration;
     if (!d.too_long) d.qualities.forEach((q, i) => {
       const a = document.createElement("a");
       a.className = "opt" + (i === 0 ? " best" : "");

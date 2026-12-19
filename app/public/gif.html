@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=ea0d850049">
+<link rel="stylesheet" href="/gif.css?v=ea0d850049">
+<script src="/i18n.js?v=ea0d850049"></script>
+<script>document.documentElement.classList.add("js");try{var t=JSON.parse(localStorage.getItem("theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Créer un GIF en haute qualité depuis une vidéo · SaveClip</title>
+<meta name="description" content="Transforme un passage de vidéo en GIF haute qualité : depuis un lien TikTok, YouTube, Instagram, X ou ta propre vidéo. Texte, vitesse, boomerang. Gratuit, sans inscription.">
+<link rel="canonical" href="/gif">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SaveClip">
+<meta property="og:title" content="Studio GIF · SaveClip">
+<meta property="og:description" content="Un passage de vidéo, un GIF net et fluide. Gratuit, sans inscription.">
+<meta property="og:image" content="/og.png">
+</head>
+<body class="gifp">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M16 7v13m0 0-5-5m5 5 5-5M9 25h14" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+</svg>
+<a class="skip" href="#gif-url">Aller au champ de lien</a>
+<header class="top">
+  <a class="logo" href="/" aria-label="SaveClip, accueil"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
+  <nav aria-label="Navigation principale">
+    <a href="/">Vidéos</a>
+    <a href="/gif" aria-current="page">GIF</a>
+    <a href="/livres">Bibliothèque</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Changer de thème">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="gif-main">
+  <section class="gif-hero">
+    <p class="eyebrow"><span class="dot"></span>Studio GIF · gratuit · sans inscription</p>
+    <h1 class="gif-h1">Un passage de vidéo.<br><span class="hl">Un GIF net et fluide.</span></h1>
+    <p class="lead">Choisis le moment, ajoute un texte, règle la vitesse. Le GIF est calculé avec une palette de couleurs sur mesure pour rester net.</p>
+  </section>
+
+  <section class="g-card" id="step-src" aria-labelledby="src-h">
+    <h2 class="g-h" id="src-h"><span class="g-n">1</span>La vidéo</h2>
+    <div class="g-tabs" role="tablist" aria-label="Source de la vidéo">
+      <button type="button" role="tab" id="tab-link" aria-selected="true" aria-controls="pane-link">Depuis un lien</button>
+      <button type="button" role="tab" id="tab-file" aria-selected="false" aria-controls="pane-file">Depuis mon téléphone</button>
+    </div>
+    <div id="pane-link" role="tabpanel" aria-labelledby="tab-link">
+      <form class="field" id="link-form">
+        <svg class="field-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg>
+        <label class="sr" for="gif-url">Lien de la vidéo</label>
+        <input id="gif-url" type="url" inputmode="url" autocomplete="off" enterkeyhint="go" placeholder="Colle le lien TikTok, YouTube, Instagram, X…">
+        <button class="go" type="submit" id="link-go"><span>Charger</span></button>
+      </form>
+    </div>
+    <div id="pane-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+      <label class="g-drop" id="drop">
+        <input type="file" id="file" accept="video/*">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <b>Choisir une vidéo</b>
+        <span>ou la glisser ici · 150 Mo maximum</span>
+      </label>
+    </div>
+    <div class="g-load" id="load" hidden><div class="g-bar"><i id="load-bar"></i></div><p id="load-txt">Chargement…</p></div>
+    <p class="g-err" id="src-err" role="alert" hidden></p>
+  </section>
+
+  <section class="g-card" id="step-edit" aria-labelledby="edit-h" hidden>
+    <h2 class="g-h" id="edit-h"><span class="g-n">2</span>Le passage</h2>
+    <div class="g-stage" id="stage">
+      <video id="vid" playsinline muted preload="auto"></video>
+      <p class="g-cap" id="cap" aria-hidden="true"></p>
+      <p class="g-nopreview" id="nopreview" hidden>Aperçu impossible sur ce téléphone, mais le GIF sera bien créé.</p>
+    </div>
+    <div class="g-time">
+      <div class="g-range" id="range">
+        <div class="g-track"><i id="sel"></i><b id="head"></b></div>
+        <input type="range" id="in-start" min="0" step="0.1" aria-label="Début du GIF">
+        <input type="range" id="in-end" min="0" step="0.1" aria-label="Fin du GIF">
+      </div>
+      <div class="g-read">
+        <button type="button" class="g-mini" id="set-start">Début ici</button>
+        <output id="read" aria-live="polite">0:00,0 → 0:04,0</output>
+        <button type="button" class="g-mini" id="set-end">Fin ici</button>
+      </div>
+      <p class="g-hint">Le GIF dure 15 secondes au maximum. Touche « Début ici » ou « Fin ici » pendant la lecture pour caler le moment exact.</p>
+    </div>
+
+    <div class="g-opts">
+      <div class="g-opt"><span>Taille</span>
+        <div class="g-seg" data-k="size"><button type="button" data-v="320">Petit</button><button type="button" data-v="480" aria-pressed="true">Moyen</button><button type="button" data-v="720">HD</button></div></div>
+      <div class="g-opt"><span>Fluidité</span>
+        <div class="g-seg" data-k="fps"><button type="button" data-v="10">10 img/s</button><button type="button" data-v="15" aria-pressed="true">15 img/s</button><button type="button" data-v="24">24 img/s</button></div></div>
+      <div class="g-opt"><span>Vitesse</span>
+        <div class="g-seg" data-k="speed"><button type="button" data-v="0.5">×0,5</button><button type="button" data-v="1" aria-pressed="true">×1</button><button type="button" data-v="1.5">×1,5</button><button type="button" data-v="2">×2</button></div></div>
+      <div class="g-opt"><span>Boomerang</span>
+        <button type="button" class="g-switch" id="boom" role="switch" aria-checked="false"><i></i><em>Aller-retour</em></button></div>
+      <div class="g-opt g-txt"><label for="text">Texte</label>
+        <input id="text" type="text" maxlength="70" autocomplete="off" placeholder="Ajoute un texte (facultatif)">
+        <div class="g-seg" data-k="pos"><button type="button" data-v="haut">En haut</button><button type="button" data-v="bas" aria-pressed="true">En bas</button></div></div>
+    </div>
+
+    <div class="g-make">
+      <p class="g-est" id="est"></p>
+      <button class="go" type="button" id="make"><span>Créer le GIF</span></button>
+    </div>
+    <div class="g-load" id="work" hidden><div class="g-bar g-indef"><i></i></div><p>Création du GIF… quelques secondes</p></div>
+    <p class="g-err" id="make-err" role="alert" hidden></p>
+  </section>
+
+  <section class="g-card g-result" id="step-out" aria-labelledby="out-h" hidden>
+    <h2 class="g-h" id="out-h"><span class="g-n">3</span>Ton GIF</h2>
+    <figure class="g-fig"><img id="out" alt="Ton GIF"><figcaption id="out-meta"></figcaption></figure>
+    <div class="g-acts">
+      <button class="go" type="button" id="share"><span>Enregistrer / Partager</span></button>
+      <a class="btn2" id="dl" download="saveclip.gif">Télécharger</a>
+      <button class="btn2" type="button" id="again">Modifier</button>
+    </div>
+  </section>
+
+  <section class="g-tips">
+    <h2>Pour un GIF réussi</h2>
+    <ul>
+      <li><b>Court, c'est mieux</b><span>Entre 2 et 6 secondes : le GIF reste léger et tourne en boucle sans ennui.</span></li>
+      <li><b>HD pour les écrans</b><span>Moyen suffit pour WhatsApp et les réseaux ; HD pour une présentation ou un site.</span></li>
+      <li><b>Boomerang</b><span>Le passage joue à l'endroit puis à l'envers : parfait pour un geste ou une réaction.</span></li>
+    </ul>
+  </section>
+
+  <p class="legal">Crée des GIF avec tes propres vidéos ou celles que tu as le droit d'utiliser. Rien n'est gardé : la vidéo est effacée du serveur après 45 minutes.</p>
+</main>
+
+<footer class="foot">
+  <div class="f-brand"><a class="logo" href="/"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Vidéos, GIF et livres gratuits, sans inscription.</p></div>
+  <nav aria-label="Liens"><a href="/">Vidéos</a><a href="/livres">Bibliothèque</a><a href="/conditions.html">Conditions d'utilisation</a><a href="/confidentialite.html">Confidentialité</a><a href="/droits.html">Droits d'auteur</a></nav>
+  <p class="copy">© <span id="year">2026</span> SaveClip</p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/gif.js?v=ea0d850049" defer></script>
+</body>
+</html>

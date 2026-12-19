@@ -1,5 +1,5 @@
 /* SaveClip : appli installable + livres lisibles sans connexion */
-const V = "sc-1";
+const V = "sc-2";
 const SHELL = "shell-" + V, BOOKS = "livres-" + V, PAGES = "pages-" + V;
 const OFFLINE = `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hors connexion · SaveClip</title>
 <body style="font:16px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f2ee;color:#121211;text-align:center;padding:24px">
@@ -34,6 +34,16 @@ self.addEventListener("fetch", (e) => {
   const p = url.pathname;
   // Sections de livres : gardées pour la lecture hors connexion
   if (p.startsWith("/api/lecture/")) { e.respondWith(networkFirst(req, BOOKS, 3000)); return; }
+  // Accueil et rayons de la bibliothèque : affichés tout de suite depuis la dernière visite, mis à jour en fond
+  if ((p === "/api/livres/accueil" || p === "/api/livres") && !url.searchParams.get("q")) {
+    e.respondWith(caches.open(SHELL).then(async (c) => {
+      const hit = await c.match(req);
+      const fresh = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
+      if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
+      return fresh;
+    }));
+    return;
+  }
   if (p.startsWith("/api/") || p.startsWith("/admin")) return;
   // CSS / JS / traductions versionnés : jamais modifiés, on les sert depuis le cache
   if (url.searchParams.has("v") || p.startsWith("/i18n/") || /\.(png|svg|woff2?)$/.test(p)) {
