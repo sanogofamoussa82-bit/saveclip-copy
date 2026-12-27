@@ -58,7 +58,7 @@ body.calm .rd-bot .rd-pos { opacity: 0; }
 /* Zones de toucher : gauche = page précédente, droite = suivante, centre = menus */
 .rd-zone { position: fixed; top: 64px; bottom: 48px; border: 0; background: none; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
 .rd-zone.prev { left: 0; width: 28%; } .rd-zone.next { right: 0; width: 38%; } .rd-zone.mid { left: 28%; right: 38%; }
-.rd-zone:focus-visible { outline: none; }
+.rd-zone:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
 
 /* Chargement et erreurs */
 .rd-state { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 24px; z-index: 3; pointer-events: none; background: var(--bg); transition: opacity .35s; }
