@@ -545,7 +545,7 @@ class H(BaseHTTPRequestHandler):
         except Exception:
             return None
     def page_shell(self, title, body, scripts=("livres.js",)):
-        v = "ea0d850049"
+        v = "e2ab6815d7"
         scr = "".join(f'<script src="/{s}?v={v}" defer></script>' for s in scripts)
         return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -642,7 +642,7 @@ class H(BaseHTTPRequestHandler):
 <section class="rd-sheet rd-toc" id="sheet-toc" role="dialog" aria-label="Table des matières" hidden><div class="rd-grab"></div>
 <h2>Table des matières</h2><p class="rd-meta" id="toc-meta"></p><ol id="toc"></ol></section>
 <div class="rd-toast" id="toast" role="status" aria-live="polite" hidden></div>"""
-        v = "ea0d850049"
+        v = "e2ab6815d7"
         page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
