@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=ea0d850049">
-<link rel="stylesheet" href="/gif.css?v=ea0d850049">
-<script src="/i18n.js?v=ea0d850049"></script>
+<link rel="stylesheet" href="/style.css?v=e2ab6815d7">
+<link rel="stylesheet" href="/gif.css?v=e2ab6815d7">
+<script src="/i18n.js?v=e2ab6815d7"></script>
 <script>document.documentElement.classList.add("js");try{var t=JSON.parse(localStorage.getItem("theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Créer un GIF en haute qualité depuis une vidéo · SaveClip</title>
 <meta name="description" content="Transforme un passage de vidéo en GIF haute qualité : depuis un lien TikTok, YouTube, Instagram, X ou ta propre vidéo. Texte, vitesse, boomerang. Gratuit, sans inscription.">
@@ -31,7 +31,7 @@
 </svg>
 <a class="skip" href="#gif-url">Aller au champ de lien</a>
 <header class="top">
-  <a class="logo" href="/" aria-label="SaveClip, accueil"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
+  <a class="logo" href="/" aria-label="SaveClip, accueil" translate="no"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
   <nav aria-label="Navigation principale">
     <a href="/">Vidéos</a>
     <a href="/gif" aria-current="page">GIF</a>
@@ -115,7 +115,7 @@
       <p class="g-est" id="est"></p>
       <button class="go" type="button" id="make"><span>Créer le GIF</span></button>
     </div>
-    <div class="g-load" id="work" hidden><div class="g-bar g-indef"><i></i></div><p>Création du GIF… quelques secondes</p></div>
+    <div class="g-load" id="work" hidden><div class="g-bar g-indef"><i id="work-bar"></i></div><p id="work-txt">Création du GIF… quelques secondes</p></div>
     <p class="g-err" id="make-err" role="alert" hidden></p>
   </section>
 
@@ -127,8 +127,34 @@
       <a class="btn2" id="dl" download="saveclip.gif">Télécharger</a>
       <button class="btn2" type="button" id="again">Modifier</button>
     </div>
+    <div class="g-stk" aria-labelledby="stk-h">
+      <div class="g-stk-top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6l8-8V7a4 4 0 0 0-4-4h-3z"/><path d="M13 21v-4a4 4 0 0 1 4-4h4"/></svg>
+        <div><h3 id="stk-h">En faire un sticker WhatsApp</h3><p>Le même passage en sticker animé : carré, léger, 5 secondes maximum.</p></div>
+      </div>
+      <div class="g-seg" data-k="fit" role="group" aria-label="Cadrage du sticker">
+        <button type="button" data-v="entier" aria-pressed="true">Image entière</button>
+        <button type="button" data-v="carre" aria-pressed="false">Remplir le carré</button>
+      </div>
+      <button class="btn2 g-stk-go" type="button" id="stk-make"><span>Créer le sticker</span></button>
+      <div class="g-load" id="stk-work" hidden><div class="g-bar"><i id="stk-bar"></i></div><p id="stk-txt"></p></div>
+      <p class="g-err" id="stk-err" role="alert" hidden></p>
+      <div class="g-stk-out" id="stk-out" hidden>
+        <div class="g-stk-chat"><img id="stk-img" alt="Aperçu du sticker" width="170" height="170"></div>
+        <p class="g-stk-meta" id="stk-meta"></p>
+        <div class="g-acts">
+          <button class="go" type="button" id="stk-share"><span>Envoyer sur WhatsApp</span></button>
+          <a class="btn2" id="stk-dl" download="sticker.webp">Télécharger</a>
+        </div>
+        <ul class="g-stk-help">
+          <li><b>Sur le téléphone</b> : « Envoyer sur WhatsApp », puis choisis la discussion. Une fois envoyé, appuie sur le sticker puis ⭐ « Ajouter aux favoris » pour le retrouver dans tes stickers.</li>
+          <li><b>S'il part comme une photo</b> (cela arrive sur iPhone) : télécharge le fichier et glisse-le dans WhatsApp Web ou WhatsApp sur ordinateur. Il part en sticker et apparaît aussi sur ton téléphone.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
+  <aside class="pub wait pub-banniere"><span class="pub-l">Publicité</span><div class="pub-c" data-no-i18n></div></aside>
   <section class="g-tips">
     <h2>Pour un GIF réussi</h2>
     <ul>
@@ -142,11 +168,15 @@
 </main>
 
 <footer class="foot">
-  <div class="f-brand"><a class="logo" href="/"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Vidéos, GIF et livres gratuits, sans inscription.</p></div>
+  <div class="f-brand"><a class="logo" href="/" translate="no"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Vidéos, GIF et livres gratuits, sans inscription.</p></div>
   <nav aria-label="Liens"><a href="/">Vidéos</a><a href="/livres">Bibliothèque</a><a href="/conditions.html">Conditions d'utilisation</a><a href="/confidentialite.html">Confidentialité</a><a href="/droits.html">Droits d'auteur</a></nav>
   <p class="copy">© <span id="year">2026</span> SaveClip</p>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/gif.js?v=ea0d850049" defer></script>
+<script src="/gif.js?v=e2ab6815d7" defer></script>
+<script>(function(){document.querySelectorAll(".pub.wait").forEach(function(p){
+var c=p.querySelector(".pub-c");function chk(){var el=c.querySelector("iframe,img,a,ins,[id^=container-] > *");
+if(el&&(el.offsetHeight>20||el.tagName==="IFRAME")){p.classList.remove("wait");p.classList.add("got");mo.disconnect();return true}}
+var mo=new MutationObserver(chk);mo.observe(c,{childList:true,subtree:true});chk();});})();</script>
 </body>
 </html>
