@@ -110,3 +110,24 @@ html.i18n-wait body { visibility: hidden; }
   .gifp .top nav { display: flex; gap: 16px; font-size: 14px; margin-left: auto; }
   .gifp .top nav + .theme { margin-left: 0; }
 }
+
+/* Sticker WhatsApp */
+.g-stk { margin-top: 22px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); display: grid; gap: 14px; }
+.g-stk-top { display: flex; gap: 12px; align-items: flex-start; }
+.g-stk-top svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: #25d366; color: #fff; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.g-stk-top h3 { margin: 0; font-size: 16px; }
+.g-stk-top p { margin: 3px 0 0; font-size: 14px; color: var(--mute); }
+.g-stk-go { width: 100%; }
+.g-stk-out { display: grid; gap: 12px; animation: stkIn .45s var(--spring, ease) both; }
+.g-stk-chat { display: grid; place-items: center; padding: 22px; border-radius: 14px;
+  background: #efe7dd radial-gradient(circle at 20% 30%, rgba(0,0,0,.035) 0 2px, transparent 3px) 0 0 / 26px 26px; }
+:root[data-theme="dark"] .g-stk-chat { background-color: #0b141a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g-stk-chat { background-color: #0b141a; } }
+.g-stk-chat img { width: 170px; height: 170px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.18)); }
+.g-stk-meta { margin: 0; text-align: center; font-size: 13px; color: var(--mute); }
+.g-stk .g-acts { margin-top: 0; }
+.g-stk-help { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--mute); }
+.g-stk-help b { color: var(--ink); }
+@keyframes stkIn { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .g-stk-out { animation: none; } }
+.g-stk .g-acts .btn2 { grid-column: 1 / -1; }
