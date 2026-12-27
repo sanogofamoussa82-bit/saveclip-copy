@@ -11,15 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=ea0d850049">
-<script src="/i18n.js?v=ea0d850049"></script>
+<link rel="stylesheet" href="/style.css?v=e2ab6815d7">
+<script src="/i18n.js?v=e2ab6815d7"></script>
 <script>document.documentElement.classList.add("js");try{var t=JSON.parse(localStorage.getItem("theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Bibliothèque gratuite · 86 819 livres à lire et télécharger · SaveClip</title>
-<meta name="description" content="Plus de 86 819 livres classiques gratuits et libres de droits, en français et en plus de 40 autres langues : Hugo, Verne, Shakespeare, Cervantès… À lire en ligne ou à télécharger en EPUB et Kindle, sans inscription.">
+<title>Bibliothèque gratuite · 86 874 livres à lire et télécharger · SaveClip</title>
+<meta name="description" content="Plus de 86 874 livres classiques gratuits et libres de droits, en français et en plus de 40 autres langues : Hugo, Verne, Shakespeare, Cervantès… À lire en ligne ou à télécharger en EPUB et Kindle, sans inscription.">
 <link rel="canonical" href="/livres">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SaveClip">
-<meta property="og:title" content="La Bibliothèque SaveClip · 86 819 livres gratuits">
+<meta property="og:title" content="La Bibliothèque SaveClip · 86 874 livres gratuits">
 <meta property="og:description" content="Les grands classiques du monde entier, à lire en ligne ou à télécharger en EPUB et Kindle.">
 <meta property="og:image" content="/og.png">
 </head>
@@ -30,7 +30,7 @@
 </svg>
 <a class="skip" href="#q">Aller à la recherche</a>
 <header class="top">
-  <a class="logo" href="/" aria-label="SaveClip, accueil"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
+  <a class="logo" href="/" aria-label="SaveClip, accueil" translate="no"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
   <nav aria-label="Navigation principale">
     <a href="/">Vidéos</a>
     <a href="/gif">GIF</a>
@@ -46,7 +46,7 @@
   <section class="lib-hero">
    <div class="lh-text">
     <p class="eyebrow"><span class="dot"></span>Domaine public · gratuit · sans inscription</p>
-    <h1 class="lib-h1"><span class="n" id="count">86 819</span> livres.<br><span class="hl">Gratuits, pour toujours.</span></h1>
+    <h1 class="lib-h1"><span class="n" id="count">86 874</span> livres.<br><span class="hl">Gratuits, pour toujours.</span></h1>
     <p class="lead">Les grands classiques de la littérature mondiale, en français et dans plus de 40 autres langues. Lis-les en ligne ou télécharge-les pour ton téléphone, ta liseuse ou ton Kindle.</p>
     <form class="field lib-field" id="search" role="search" action="/livres">
       <svg class="field-ico" aria-hidden="true"><use href="#i-search"/></svg>
@@ -65,7 +65,7 @@
   </section>
 
   <ul class="stats" aria-label="La bibliothèque en chiffres">
-    <li><b data-count="86819">86 819</b><span>livres</span></li>
+    <li><b data-count="86874">86 874</b><span>livres</span></li>
     <li><b data-count="0" id="st-langs">50</b><span>langues</span></li>
     <li><b dir="ltr">0 F</b><span>gratuit, pour toujours</span></li>
     <li><b dir="ltr">EPUB · Kindle</b><span>ou lecture en ligne</span></li>
@@ -76,6 +76,7 @@
       <div class="shelf-h"><h2>À la une</h2><p>Les classiques les plus lus dans ta langue</p></div>
       <div class="row-wrap"><div class="row" id="featured" aria-busy="true"></div></div>
     </section>
+    <aside class="pub wait pub-natif"><span class="pub-l">Publicité</span><div class="pub-c" data-no-i18n></div></aside>
     <section class="shelf" hidden>
       <div class="shelf-h"><h2>Sélections</h2><p>Des listes faites pour toi</p></div>
       <div class="colls" id="colls"></div>
@@ -104,6 +105,7 @@
     <div class="more-wrap"><button class="btn2 more" id="more" type="button" hidden>Voir plus de livres</button></div>
   </section>
 
+  <aside class="pub wait pub-banniere"><span class="pub-l">Publicité</span><div class="pub-c" data-no-i18n></div></aside>
   <section class="lib-note">
     <h2>Pourquoi c'est gratuit ?</h2>
     <p>Ces livres sont dans le <b>domaine public</b> : leurs auteurs sont morts depuis plus de 70 ans, leurs œuvres appartiennent à tout le monde. Les éditions numériques viennent du <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Projet Gutenberg</a>, une bibliothèque bénévole créée en 1971, et de <a href="https://fr.wikisource.org" target="_blank" rel="noopener">Wikisource</a>, la bibliothèque libre. Tu peux les lire, les partager et les offrir librement.</p>
@@ -111,11 +113,15 @@
 </main>
 
 <footer class="foot">
-  <div class="f-brand"><a class="logo" href="/"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Vidéos et livres gratuits, sans inscription.</p></div>
+  <div class="f-brand"><a class="logo" href="/" translate="no"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Vidéos et livres gratuits, sans inscription.</p></div>
   <nav aria-label="Liens"><a href="/">Vidéos</a><a href="/livres">Bibliothèque</a><a href="/gif">Studio GIF</a><a href="/conditions.html">Conditions d'utilisation</a><a href="/confidentialite.html">Confidentialité</a><a href="/droits.html">Droits d'auteur</a></nav>
   <p class="copy">© <span id="year">2026</span> SaveClip · Livres issus du Projet Gutenberg et de Wikisource, dans le domaine public.</p>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/livres.js?v=ea0d850049" defer></script>
+<script src="/livres.js?v=e2ab6815d7" defer></script>
+<script>(function(){document.querySelectorAll(".pub.wait").forEach(function(p){
+var c=p.querySelector(".pub-c");function chk(){var el=c.querySelector("iframe,img,a,ins,[id^=container-] > *");
+if(el&&(el.offsetHeight>20||el.tagName==="IFRAME")){p.classList.remove("wait");p.classList.add("got");mo.disconnect();return true}}
+var mo=new MutationObserver(chk);mo.observe(c,{childList:true,subtree:true});chk();});})();</script>
 </body>
 </html>
