@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=ea0d850049">
-<script src="/i18n.js?v=ea0d850049"></script>
+<link rel="stylesheet" href="/style.css?v=e2ab6815d7">
+<script src="/i18n.js?v=e2ab6815d7"></script>
 <script>document.documentElement.classList.add("js");try{var t=JSON.parse(localStorage.getItem("theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SaveClip","applicationCategory":"MultimediaApplication","operatingSystem":"Tous","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"description":"Télécharger une vidéo TikTok, YouTube, Instagram, Facebook ou X en MP4 ou MP3."}</script>
 </head>
@@ -39,8 +39,10 @@
 
 <a class="skip" href="#url">Aller au champ de lien</a>
 
+<div class="wall" id="wall" aria-hidden="true"><div class="wall-in" id="wall-in"></div><div class="wall-veil"></div></div>
+
 <header class="top" id="top">
-  <a class="logo" href="/" aria-label="SaveClip, accueil"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
+  <a class="logo" href="/" aria-label="SaveClip, accueil" translate="no"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a>
   <nav aria-label="Navigation principale">
     <a href="#plateformes">Plateformes</a>
     <a href="#comment">Comment ça marche</a>
@@ -65,7 +67,7 @@
       <label for="url" class="sr">Lien de la vidéo</label>
       <svg class="field-plat" id="field-plat" aria-hidden="true"><use href=""/></svg>
       <svg class="field-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-      <input id="url" name="url" type="url" inputmode="url" enterkeyhint="go" spellcheck="false" placeholder="Colle ici le lien de la vidéo" required>
+      <input id="url" name="url" type="url" inputmode="url" enterkeyhint="go" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Colle ici le lien de la vidéo…" required>
       <button type="button" id="clear" class="clear" aria-label="Effacer" hidden>×</button>
       <button type="button" id="paste" class="paste">Coller</button>
       <button type="submit" id="go" class="go mag"><span>Télécharger</span></button>
@@ -82,19 +84,7 @@
       <li data-p="pinterest"><svg width="16" height="16"><use href="#i-pinterest"/></svg>Pinterest</li>
     </ul>
     </div>
-    <div class="orbit intro" style="--i:2" id="orbit" aria-hidden="true">
-      <div class="ring r1"></div><div class="ring r2"></div>
-      <div class="core" id="core"><svg width="48" height="48"><use href="#i-logo"/></svg></div>
-      <div class="spin">
-        <div class="sat" data-p="tiktok" style="--a:-90.0deg;--d:0.00s"><div class="bob"><div class="tile tt"><svg class="g c" width="24" height="24"><use href="#i-tiktok"/></svg><svg class="g r" width="24" height="24"><use href="#i-tiktok"/></svg><svg class="g w" width="24" height="24"><use href="#i-tiktok"/></svg></div></div></div>
-        <div class="sat" data-p="instagram" style="--a:-38.6deg;--d:-0.60s"><div class="bob"><div class="tile ig"><svg class="g" width="24" height="24"><use href="#i-instagram"/></svg></div></div></div>
-        <div class="sat" data-p="youtube" style="--a:12.9deg;--d:-1.20s"><div class="bob"><div class="tile yt"><svg class="g" width="24" height="24"><use href="#i-youtube"/></svg></div></div></div>
-        <div class="sat" data-p="facebook" style="--a:64.3deg;--d:-1.80s"><div class="bob"><div class="tile fb"><svg class="g" width="24" height="24"><use href="#i-facebook"/></svg></div></div></div>
-        <div class="sat" data-p="x" style="--a:115.7deg;--d:-2.40s"><div class="bob"><div class="tile xx"><svg class="g" width="24" height="24"><use href="#i-x"/></svg></div></div></div>
-        <div class="sat" data-p="pinterest" style="--a:167.1deg;--d:-3.00s"><div class="bob"><div class="tile pi"><svg class="g" width="24" height="24"><use href="#i-pinterest"/></svg></div></div></div>
-        <div class="sat" data-p="threads" style="--a:218.6deg;--d:-3.60s"><div class="bob"><div class="tile th"><svg class="g" width="24" height="24"><use href="#i-threads"/></svg></div></div></div>
-      </div>
-    </div>
+    <a class="scroll-cue" href="#plateformes" aria-label="Défiler"><span class="sc-m"><i></i></span><span class="sc-t">Défiler</span></a>
   </section>
 
   <section id="result" class="result" hidden aria-live="polite">
@@ -144,8 +134,9 @@
     <ul id="h-list"></ul>
   </section>
 
+  <aside class="pub wait pub-banniere"><span class="pub-l">Publicité</span><div class="pub-c" data-no-i18n></div></aside>
   <section class="features" aria-label="Points forts">
-    <article class="rv" style="--d:0"><b class="scr" data-text="1080p">1080p</b><h3>Qualité d'origine</h3><p>On récupère la meilleure version disponible, jusqu'en Full HD.</p></article>
+    <article class="rv" style="--d:0"><b class="cnt" data-to="1080" data-suf="p">1080p</b><h3>Qualité d'origine</h3><p>On récupère la meilleure version disponible, jusqu'en Full HD.</p></article>
     <article class="rv" style="--d:1"><b class="scr" data-text="H.264">H.264</b><h3>Lisible partout</h3><p>Fichier MP4 compatible iPhone, Android, PC et WhatsApp.</p></article>
     <article class="rv" style="--d:2"><b class="scr" data-text="MP3">MP3</b><h3>Juste le son</h3><p>Le son seul en 192 kbps, pour un podcast ou une musique.</p></article>
     <article class="rv" style="--d:3"><b class="scr" data-text="0">0</b><h3>Rien de gardé</h3><p>Aucun compte. Le fichier est effacé du serveur dès l'envoi.</p></article>
@@ -163,6 +154,19 @@
       <span class="cover c2"><span class="cv-a">Alexandre Dumas</span><span class="cv-t">Les Trois Mousquetaires</span></span>
       <span class="cover c7"><span class="cv-a">Gustave Flaubert</span><span class="cv-t">Madame Bovary</span></span>
       <span class="cover c0"><span class="cv-a">Jules Verne</span><span class="cv-t">Vingt mille lieues sous les mers</span></span>
+    </div>
+  </section>
+  <section class="lib-promo gif-promo rv" aria-labelledby="gif-promo-t">
+    <div class="lp-text">
+      <p class="eyebrow"><span class="dot"></span>Studio GIF</p>
+      <h2 id="gif-promo-t">Un passage de vidéo devient un GIF ou un sticker.</h2>
+      <p>Choisis le moment, ajoute un texte, fais un boomerang. Le GIF est calculé sur ton téléphone, en quelques secondes, et le sticker part direct sur WhatsApp.</p>
+      <a class="go" href="/gif"><span>Ouvrir le Studio GIF</span></a>
+    </div>
+    <div class="gp-art" aria-hidden="true">
+      <span class="gp-tile t1"><b>GIF</b><i></i></span>
+      <span class="gp-tile t2"><b>Sticker</b><i></i></span>
+      <span class="gp-tile t3"><b>Boomerang</b><i></i></span>
     </div>
   </section>
 
@@ -194,6 +198,7 @@
     </ol>
   </section>
 
+  <aside class="pub wait pub-natif"><span class="pub-l">Publicité</span><div class="pub-c" data-no-i18n></div></aside>
   <section id="questions" class="faq">
     <h2 class="rv">Questions fréquentes</h2>
     <details class="rv"><summary>C'est vraiment gratuit ?</summary><p>Oui. Pas de compte, pas d'abonnement. Seule une petite pause est imposée si tu fais beaucoup de demandes d'un coup.</p></details>
@@ -209,14 +214,18 @@
 </main>
 
 <footer class="foot">
-  <div class="f-brand"><a class="logo" href="/"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Colle le lien, récupère la vidéo.</p></div>
+  <div class="f-brand"><a class="logo" href="/" translate="no"><svg width="28" height="28"><use href="#i-logo"/></svg>SaveClip</a><p>Colle le lien, récupère la vidéo.</p></div>
   <nav aria-label="Liens légaux"><a href="/livres">Bibliothèque</a><a href="/gif">Studio GIF</a><a href="/conditions.html">Conditions d'utilisation</a><a href="/confidentialite.html">Confidentialité</a><a href="/droits.html">Droits d'auteur</a></nav>
   <p class="copy">© <span id="year"></span> SaveClip</p>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/app.js?v=ea0d850049" defer></script>
-<script src="/motion.js?v=ea0d850049" defer></script>
-<script src="/orbit.js?v=ea0d850049" defer></script>
+<script src="/app.js?v=e2ab6815d7" defer></script>
+<script src="/motion.js?v=e2ab6815d7" defer></script>
+<script src="/wall.js?v=e2ab6815d7" defer></script>
+<script>(function(){document.querySelectorAll(".pub.wait").forEach(function(p){
+var c=p.querySelector(".pub-c");function chk(){var el=c.querySelector("iframe,img,a,ins,[id^=container-] > *");
+if(el&&(el.offsetHeight>20||el.tagName==="IFRAME")){p.classList.remove("wait");p.classList.add("got");mo.disconnect();return true}}
+var mo=new MutationObserver(chk);mo.observe(c,{childList:true,subtree:true});chk();});})();</script>
 </body>
 </html>
